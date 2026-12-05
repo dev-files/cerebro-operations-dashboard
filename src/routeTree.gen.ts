@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArchitectureRouteImport } from './routes/architecture'
+import { Route as InboxopsRouteImport } from './routes/inboxops'
+import { Route as OpscheckRouteImport } from './routes/opscheck'
+import { Route as OutilsRouteImport } from './routes/outils'
+import { Route as RevuecodeRouteImport } from './routes/revuecode'
+import { Route as VeilleRouteImport } from './routes/veille'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArchitectureRoute = ArchitectureRouteImport.update({
+  id: '/architecture',
+  path: '/architecture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InboxopsRoute = InboxopsRouteImport.update({
+  id: '/inboxops',
+  path: '/inboxops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpscheckRoute = OpscheckRouteImport.update({
+  id: '/opscheck',
+  path: '/opscheck',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OutilsRoute = OutilsRouteImport.update({
+  id: '/outils',
+  path: '/outils',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevuecodeRoute = RevuecodeRouteImport.update({
+  id: '/revuecode',
+  path: '/revuecode',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VeilleRoute = VeilleRouteImport.update({
+  id: '/veille',
+  path: '/veille',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/architecture': typeof ArchitectureRoute
+  '/inboxops': typeof InboxopsRoute
+  '/opscheck': typeof OpscheckRoute
+  '/outils': typeof OutilsRoute
+  '/revuecode': typeof RevuecodeRoute
+  '/veille': typeof VeilleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/architecture': typeof ArchitectureRoute
+  '/inboxops': typeof InboxopsRoute
+  '/opscheck': typeof OpscheckRoute
+  '/outils': typeof OutilsRoute
+  '/revuecode': typeof RevuecodeRoute
+  '/veille': typeof VeilleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/architecture': typeof ArchitectureRoute
+  '/inboxops': typeof InboxopsRoute
+  '/opscheck': typeof OpscheckRoute
+  '/outils': typeof OutilsRoute
+  '/revuecode': typeof RevuecodeRoute
+  '/veille': typeof VeilleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/architecture'
+    | '/inboxops'
+    | '/opscheck'
+    | '/outils'
+    | '/revuecode'
+    | '/veille'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/architecture'
+    | '/inboxops'
+    | '/opscheck'
+    | '/outils'
+    | '/revuecode'
+    | '/veille'
+  id:
+    | '__root__'
+    | '/'
+    | '/architecture'
+    | '/inboxops'
+    | '/opscheck'
+    | '/outils'
+    | '/revuecode'
+    | '/veille'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArchitectureRoute: typeof ArchitectureRoute
+  InboxopsRoute: typeof InboxopsRoute
+  OpscheckRoute: typeof OpscheckRoute
+  OutilsRoute: typeof OutilsRoute
+  RevuecodeRoute: typeof RevuecodeRoute
+  VeilleRoute: typeof VeilleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/architecture': {
+      id: '/architecture'
+      path: '/architecture'
+      fullPath: '/architecture'
+      preLoaderRoute: typeof ArchitectureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inboxops': {
+      id: '/inboxops'
+      path: '/inboxops'
+      fullPath: '/inboxops'
+      preLoaderRoute: typeof InboxopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opscheck': {
+      id: '/opscheck'
+      path: '/opscheck'
+      fullPath: '/opscheck'
+      preLoaderRoute: typeof OpscheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/outils': {
+      id: '/outils'
+      path: '/outils'
+      fullPath: '/outils'
+      preLoaderRoute: typeof OutilsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revuecode': {
+      id: '/revuecode'
+      path: '/revuecode'
+      fullPath: '/revuecode'
+      preLoaderRoute: typeof RevuecodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/veille': {
+      id: '/veille'
+      path: '/veille'
+      fullPath: '/veille'
+      preLoaderRoute: typeof VeilleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArchitectureRoute: ArchitectureRoute,
+  InboxopsRoute: InboxopsRoute,
+  OpscheckRoute: OpscheckRoute,
+  OutilsRoute: OutilsRoute,
+  RevuecodeRoute: RevuecodeRoute,
+  VeilleRoute: VeilleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
